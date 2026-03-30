@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-font-size="medium">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="description" content="Personal operating system dashboard — track systems, calibrate daily, map patterns, and reinforce identity.">
+  <title>System Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+<!-- Skip to Content -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Copy Feedback Toast -->
+<div id="copy-feedback" class="copy-feedback">Copied!</div>
+
+<!-- Mobile Header -->
+<header class="mobile-header">
+  <button class="hamburger" id="hamburger" aria-label="Open navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <span class="mobile-logo">System Dashboard</span>
+</header>
+
+<!-- Nav Backdrop (Mobile) -->
+<div class="nav-backdrop" id="nav-backdrop"></div>
+
+<!-- Side Navigation -->
+<nav class="side-nav" id="side-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-header">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">SD</div>
+      <span class="nav-logo-text">System Dashboard</span>
+    </div>
+  </div>
+
+  <ul class="nav-items">
+    <li class="nav-item">
+      <button class="nav-link active" data-section="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" data-section="systems">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Systems
+      </button>
+    </li>
+
+    <li><hr class="nav-divider"></li>
+
+    <li class="nav-item">
+      <button class="nav-link" data-section="morning">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        Morning Calibration
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" data-section="night">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        Night Audit
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" data-section="weekly">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Weekly Review
+      </button>
+    </li>
+
+    <li><hr class="nav-divider"></li>
+
+    <li class="nav-item">
+      <button class="nav-link" data-section="patterns">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Pattern Intelligence
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" data-section="journal">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Journal
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" data-section="reinforcement">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Reinforcement
+      </button>
+    </li>
+
+    <li><hr class="nav-divider"></li>
+
+    <li class="nav-item">
+      <button class="nav-link" data-section="pricing">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Pricing OS
+      </button>
+    </li>
+
+    <li><hr class="nav-divider"></li>
+
+    <li class="nav-item">
+      <button class="nav-link" data-section="history">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        History
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" data-section="progress">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Progress
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" data-section="settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        Settings
+      </button>
+    </li>
+  </ul>
+
+  <div class="nav-footer">
+    <div>v1.0.0 • Local First</div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content" id="main-content" role="main">
+
+  <!-- ========== DASHBOARD ========== -->
+  <div class="section active" id="section-dashboard" aria-label="Dashboard">
+    <div id="dashboard-banners"></div>
+    <div id="dashboard-identity" class="identity-banner">
+      <p class="identity-statement" id="identity-text"></p>
+    </div>
+    <div class="quick-actions" id="quick-actions">
+      <button class="quick-action-btn" data-action="morning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/></svg>
+        Morning Calibration
+      </button>
+      <button class="quick-action-btn" data-action="night">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        Night Audit
+      </button>
+      <button class="quick-action-btn" data-action="journal-new">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Journal Entry
+      </button>
+      <button class="quick-action-btn" data-action="systems">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+        Log System
+      </button>
+    </div>
+    <div class="section-header">
+      <h1 class="section-title">Dashboard</h1>
+      <p class="section-subtitle" id="dashboard-date"></p>
+    </div>
+    <div id="dashboard-content"></div>
+  </div>
+
+  <!-- ========== SYSTEMS ========== -->
+  <div class="section" id="section-systems" aria-label="Systems">
+    <div class="section-header">
+      <h1 class="section-title">Systems</h1>
+      <p class="section-subtitle">Track your four core systems: Income, Business, Knowledge, Energy</p>
+    </div>
+    <div id="systems-content" class="card-grid"></div>
+  </div>
+
+  <!-- ========== MORNING CALIBRATION ========== -->
+  <div class="section" id="section-morning" aria-label="Morning Calibration">
+    <div id="morning-identity" class="identity-banner">
+      <p class="identity-statement" id="morning-identity-text"></p>
+    </div>
+    <div class="section-header">
+      <h1 class="section-title">☀️ Morning Calibration</h1>
+      <p class="section-subtitle" id="morning-date"></p>
+    </div>
+    <div id="morning-content"></div>
+  </div>
+
+  <!-- ========== NIGHT AUDIT ========== -->
+  <div class="section" id="section-night" aria-label="Night Audit">
+    <div class="section-header">
+      <h1 class="section-title">🌙 Night Audit</h1>
+      <p class="section-subtitle" id="night-date"></p>
+    </div>
+    <div id="night-content"></div>
+  </div>
+
+  <!-- ========== WEEKLY REVIEW ========== -->
+  <div class="section" id="section-weekly" aria-label="Weekly Review">
+    <div class="section-header">
+      <h1 class="section-title">📋 Weekly Review</h1>
+      <p class="section-subtitle" id="weekly-date-range"></p>
+    </div>
+    <div id="weekly-content"></div>
+  </div>
+
+  <!-- ========== PATTERN INTELLIGENCE ========== -->
+  <div class="section" id="section-patterns" aria-label="Pattern Intelligence">
+    <div class="section-header">
+      <h1 class="section-title">⭐ Pattern Intelligence</h1>
+      <p class="section-subtitle">Laws Library • Pattern Mapper • Pattern Decoder</p>
+    </div>
+    <div class="tabs" id="pattern-tabs">
+      <button class="tab active" data-tab="laws-library">Laws Library</button>
+      <button class="tab" data-tab="pattern-mapper">Pattern Mapper</button>
+      <button class="tab" data-tab="pattern-decoder">Pattern Decoder</button>
+    </div>
+    <div id="tab-laws-library" class="tab-panel active"></div>
+    <div id="tab-pattern-mapper" class="tab-panel"></div>
+    <div id="tab-pattern-decoder" class="tab-panel"></div>
+  </div>
+
+  <!-- ========== JOURNAL ========== -->
+  <div class="section" id="section-journal" aria-label="Journal">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h1 class="section-title">📓 Journal</h1>
+        <p class="section-subtitle">Capture reflections, patterns, and insights</p>
+      </div>
+      <button class="btn btn-primary" id="btn-new-journal">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Entry
+      </button>
+    </div>
+    <div id="journal-filters" class="filter-bar"></div>
+    <div id="journal-content"></div>
+  </div>
+
+  <!-- ========== REINFORCEMENT ========== -->
+  <div class="section" id="section-reinforcement" aria-label="Reinforcement">
+    <div class="section-header">
+      <h1 class="section-title">⚡ Reinforcement</h1>
+      <p class="section-subtitle">Browse, save, and internalize your operating principles</p>
+    </div>
+    <div class="tabs" id="reinforcement-tabs">
+      <button class="tab active" data-tab="reinf-daily">Daily Quote</button>
+      <button class="tab" data-tab="reinf-random">Random</button>
+      <button class="tab" data-tab="reinf-favorites">Favorites</button>
+      <button class="tab" data-tab="reinf-browse">Browse All</button>
+    </div>
+    <div id="tab-reinf-daily" class="tab-panel active"></div>
+    <div id="tab-reinf-random" class="tab-panel"></div>
+    <div id="tab-reinf-favorites" class="tab-panel"></div>
+    <div id="tab-reinf-browse" class="tab-panel"></div>
+  </div>
+
+  <!-- ========== PRICING OS ========== -->
+  <div class="section" id="section-pricing" aria-label="Pricing OS">
+    <div class="section-header">
+      <h1 class="section-title">💰 Pricing OS</h1>
+      <p class="section-subtitle">Doctrine • Offer Library • Quote Builder</p>
+    </div>
+    <div class="tabs" id="pricing-tabs">
+      <button class="tab active" data-tab="pricing-doctrine">Doctrine</button>
+      <button class="tab" data-tab="pricing-offers">Offer Library</button>
+      <button class="tab" data-tab="pricing-quote-builder">Quote Builder</button>
+      <button class="tab" data-tab="pricing-reviews">Reviews</button>
+    </div>
+    <div id="tab-pricing-doctrine" class="tab-panel active"></div>
+    <div id="tab-pricing-offers" class="tab-panel"></div>
+    <div id="tab-pricing-quote-builder" class="tab-panel"></div>
+    <div id="tab-pricing-reviews" class="tab-panel"></div>
+  </div>
+
+  <!-- ========== HISTORY ========== -->
+  <div class="section" id="section-history" aria-label="History">
+    <div class="section-header">
+      <h1 class="section-title">🕐 History</h1>
+      <p class="section-subtitle">All entries across the system</p>
+    </div>
+    <div id="history-filters" class="filter-bar"></div>
+    <div id="history-content"></div>
+  </div>
+
+  <!-- ========== PROGRESS ========== -->
+  <div class="section" id="section-progress" aria-label="Progress">
+    <div class="section-header">
+      <h1 class="section-title">📈 Progress</h1>
+      <p class="section-subtitle">Streaks, consistency, and growth trends</p>
+    </div>
+    <div id="progress-content"></div>
+  </div>
+
+  <!-- ========== SETTINGS ========== -->
+  <div class="section" id="section-settings" aria-label="Settings">
+    <div class="section-header">
+      <h1 class="section-title">⚙️ Settings</h1>
+      <p class="section-subtitle">Preferences, data management, and identity</p>
+    </div>
+    <div id="settings-content"></div>
+  </div>
+
+</main>
+
+<!-- ========== ONBOARDING MODAL ========== -->
+<div class="modal-backdrop" id="onboarding-modal">
+  <div class="modal" role="dialog" aria-label="Welcome to System Dashboard" aria-modal="true">
+    <div class="modal-header">
+      <h2 class="modal-title" id="onboarding-title">Welcome, Operator</h2>
+      <div class="stepper" id="onboarding-stepper"></div>
+    </div>
+    <div class="modal-body" id="onboarding-body"></div>
+    <div class="modal-footer" id="onboarding-footer"></div>
+  </div>
+</div>
+
+<!-- ========== GENERIC MODAL ========== -->
+<div class="modal-backdrop" id="generic-modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2 class="modal-title" id="generic-modal-title"></h2>
+      <button class="modal-close" id="generic-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="generic-modal-body"></div>
+    <div class="modal-footer" id="generic-modal-footer"></div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

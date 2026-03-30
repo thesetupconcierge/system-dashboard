@@ -43,14 +43,54 @@ function resetState() {
 }
 
 function exportData() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const jsonStr = JSON.stringify(state, null, 2);
+  const filename = `system-dashboard-${new Date().toISOString().split('T')[0]}.json`;
+  const blob = new Blob([jsonStr], { type: 'application/json' });
+  const file = new File([blob], filename, { type: 'application/json' });
+  
+  // Use Web Share API on mobile if available (shares file to email, messages, etc.)
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ title: 'System Dashboard Export', files: [file] })
+      .then(() => showToast('Shared successfully!'))
+      .catch(err => { if (err.name !== 'AbortError') fallbackDownload(blob, filename); });
+    return;
+  }
+  fallbackDownload(blob, filename);
+}
+
+function fallbackDownload(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `system-dashboard-${new Date().toISOString().split('T')[0]}.json`;
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
   showToast('Data exported!');
+}
+
+function shareToEmail() {
+  const date = new Date().toISOString().split('T')[0];
+  const streak = getStreak();
+  const mornings = (state.morningEntries || []).length;
+  const nights = (state.nightEntries || []).length;
+  const journals = (state.journalEntries || []).length;
+  const patterns = (state.patternMaps || []).length;
+  const subject = encodeURIComponent(`System Dashboard Backup — ${date}`);
+  const body = encodeURIComponent(
+    `System Dashboard Export — ${date}\n` +
+    `━━━━━━━━━━━━━━━━━━━━\n\n` +
+    `Identity: ${state.profile.identityStatement}\n\n` +
+    `Streak: ${streak} days\n` +
+    `Morning Calibrations: ${mornings}\n` +
+    `Night Audits: ${nights}\n` +
+    `Journal Entries: ${journals}\n` +
+    `Patterns Mapped: ${patterns}\n\n` +
+    `━━━━━━━━━━━━━━━━━━━━\n` +
+    `Full JSON Data:\n\n` +
+    JSON.stringify(state)
+  );
+  window.open(`mailto:?subject=${subject}&body=${body}`, '_self');
+  showToast('Opening email...');
 }
 
 function importData(file) {
@@ -1251,7 +1291,8 @@ function renderSettings() {
         <div class="progress-bar"><div class="progress-fill ${storage.percent>80?'progress-fill-warning':''}" style="width:${storage.percent}%"></div></div>
       </div>
       <div class="btn-group" style="margin-top:var(--space-lg)">
-        <button class="btn btn-secondary" onclick="exportData()">📤 Export JSON</button>
+        <button class="btn btn-secondary" onclick="exportData()">📤 Export${navigator.canShare ? ' / Share' : ''}</button>
+        <button class="btn btn-secondary" onclick="shareToEmail()">📧 Email Backup</button>
         <label class="btn btn-secondary" style="cursor:pointer">📥 Import JSON<input type="file" accept=".json" style="display:none" onchange="importData(this.files[0])"></label>
         <button class="btn btn-danger" onclick="resetState()">🗑️ Reset All Data</button>
       </div>
